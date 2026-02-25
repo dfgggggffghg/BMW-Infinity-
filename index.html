@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW Infinity | Sunveer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#000;
+  --card:#111;
+  --text:#fff;
+  --primary:#0d47a1;
+  --secondary:#00ffcc;
+}
+
+/* Base styling */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; scroll-behavior:smooth; }
+body { background: var(--bg); color: var(--text); transition:0.5s; overflow-x:hidden; }
+
+/* Credit Button */
+.credit-btn {
+  position: fixed; top:20px; left:20px; z-index:1000;
+  background: rgba(0,0,0,0.6); padding:10px 18px; border-radius:25px; backdrop-filter: blur(10px); cursor:pointer; transition:0.4s;
+}
+.credit-btn:hover { background: var(--primary);}
+.credit-btn p { font-size:13px; line-height:18px; }
+
+/* Hamburger & Settings */
+.hamburger { position: fixed; top:20px; right:20px; z-index:1000; cursor:pointer; }
+.hamburger div { width:28px; height:3px; background: var(--text); margin:6px 0; border-radius:10px; }
+
+.settings {
+  position: fixed; right:-300px; top:0; width:280px; height:100%; background: var(--card);
+  padding:30px 20px; transition:0.6s; border-radius:40px 0 0 40px; box-shadow: -10px 0 40px rgba(0,0,0,0.6); z-index:999;
+}
+.settings.active { right:0; }
+.btn { display:block; width:100%; padding:10px; margin:8px 0; border:none; border-radius:20px; cursor:pointer; background: var(--primary); color:#fff; transition:0.3s;}
+.btn:hover { transform: scale(1.05);}
+
+/* Sections */
+section { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; text-align:center; position:relative; }
+.hero { background: linear-gradient(145deg,#000,#111); overflow:hidden; }
+.hero h1 { font-size:50px; letter-spacing:4px; animation:fadeUp 1.2s ease forwards; color: var(--primary);}
+.hero p { font-size:20px; margin-top:10px; animation:fadeUp 1.5s ease forwards; }
+.running-car { position:absolute; bottom:40px; left:-300px; width:300px; animation:drive 6s linear infinite; }
+
+/* Cards */
+.models { display:flex; flex-wrap:wrap; justify-content:center; margin-top:40px;}
+.card { background: var(--card); padding:30px; margin:20px; border-radius:30px; box-shadow:0 20px 60px rgba(0,0,0,0.5); transition:0.5s; width:280px; text-align:center; cursor:pointer; opacity:0; transform:translateY(50px);}
+.card img { width:100%; border-radius:20px; transition:0.4s; filter: brightness(1) hue-rotate(0deg);}
+.card h3 { margin-top:10px; color: var(--primary);}
+.card p { margin-top:5px;}
+.card:hover { transform: translateY(-10px) scale(1.05); background: var(--primary);}
+.card:hover img { filter: brightness(1.2); }
+
+/* Footer */
+footer { padding:40px; background:#000; text-align:center; opacity:0.6; }
+
+/* Scroll animation */
+.show { opacity:1 !important; transform:translateY(0) !important; transition: all 0.8s ease-in-out; }
+
+/* Keyframes */
+@keyframes drive { 0% { left:-300px;} 100% { left:100%;} }
+@keyframes fadeUp { from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);} }
+
+</style>
+</head>
+<body>
+
+<div class="credit-btn">
+<p>BMW Infinity</p>
+<p>Created By</p>
+<p><strong>Sunveer</strong></p>
+</div>
+
+<div class="hamburger" onclick="toggleSettings()"><div></div><div></div><div></div></div>
+
+<div class="settings" id="settings">
+<h2>Theme</h2>
+<button class="btn" onclick="setDark()">Dark</button>
+<button class="btn" onclick="setLight()">Light</button>
+<button class="btn" onclick="setBMW()">BMW Blue</button>
+<hr style="margin:15px 0; opacity:0.3;">
+<h2>Car Color & Accent</h2>
+<button class="btn" onclick="changeCarColor('#0d47a1','#ffffff')">Blue</button>
+<button class="btn" onclick="changeCarColor('#c62828','#000000')">Red</button>
+<button class="btn" onclick="changeCarColor('#ffffff','#0d47a1')">White</button>
+<button class="btn" onclick="changeCarColor('#00ffcc','#111111')">Neon Green</button>
+</div>
+
+<section class="hero">
+<h1>BMW M PERFORMANCE</h1>
+<p>Ultimate Driving Machine Experience</p>
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/BMW_running_car_example.jpg" class="running-car" alt="Running BMW">
+</section>
+
+<section>
+<h2>M Competition Series</h2>
+<div class="models">
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/BMW_M5_F90_IMG_001.jpg"><h3>BMW M5</h3><p>Luxury + Power</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/4/46/BMW_M4_IMG_001.jpg"><h3>BMW M4</h3><p>Track Beast</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/2/25/BMW_M3_IMG_001.jpg"><h3>BMW M3</h3><p>Daily Supercar</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/BMW_M2_IMG_001.jpg"><h3>BMW M2</h3><p>Compact Monster</p></div>
+<div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/BMW_M1_IMG_001.jpg"><h3>BMW M1</h3><p>Legendary Origin</p></div>
+</div>
+</section>
+
+<footer>
+© 2026 BMW Infinity — Sunveer
+</footer>
+
+<script>
+// Hamburger toggle
+function toggleSettings(){ document.getElementById("settings").classList.toggle("active"); }
+
+// Themes
+function setDark(){ document.documentElement.style.setProperty('--bg','#000'); document.documentElement.style.setProperty('--card','#111'); document.documentElement.style.setProperty('--text','#fff'); }
+function setLight(){ document.documentElement.style.setProperty('--bg','#f2f2f2'); document.documentElement.style.setProperty('--card','#ffffff'); document.documentElement.style.setProperty('--text','#000'); }
+function setBMW(){ document.documentElement.style.setProperty('--bg','#001f4d'); document.documentElement.style.setProperty('--card','#002b80'); document.documentElement.style.setProperty('--text','#fff'); }
+
+// Change car & accent color
+function changeCarColor(carColor, textColor){
+  document.documentElement.style.setProperty('--primary', carColor);
+  document.documentElement.style.setProperty('--secondary', textColor);
+  // Change all car images hue dynamically
+  const imgs = document.querySelectorAll('.card img');
+  imgs.forEach(img=>{
+    // Using hue-rotate approximation
+    if(carColor=='#0d47a1'){ img.style.filter='hue-rotate(210deg)'; }
+    else if(carColor=='#c62828'){ img.style.filter='hue-rotate(0deg)'; }
+    else if(carColor=='#ffffff'){ img.style.filter='hue-rotate(0deg) brightness(1.2)'; }
+    else if(carColor=='#00ffcc'){ img.style.filter='hue-rotate(150deg)'; }
+    else { img.style.filter='hue-rotate(0deg)'; }
+  });
+}
+
+// Scroll animation
+const cards = document.querySelectorAll('.card');
+function scrollAnimate() {
+  const triggerBottom = window.innerHeight * 0.85;
+  cards.forEach(card => {
+    const cardTop = card.getBoundingClientRect().top;
+    if(cardTop < triggerBottom){ card.classList.add('show'); }
+  });
+}
+window.addEventListener('scroll', scrollAnimate);
+window.addEventListener('load', scrollAnimate);
+
+</script>
+</body>
+</html>
